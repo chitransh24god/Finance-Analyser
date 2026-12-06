@@ -76,11 +76,8 @@ def inject_styles() -> None:
 
 
 def render_top_header(app_name: str) -> None:
-    col1, col2, col3 = st.columns([2.5, 3, 1])
+    col1, col2 = st.columns([2.5, 3])
     with col1:
         st.markdown(f"<div class='top-header-title'>{app_name}</div>", unsafe_allow_html=True)
     with col2:
         st.text_input("Search", placeholder="Search transactions or insights", key="top_search")
-    with col3:
-        if st.button("Logout", key="logout_button"):
-            st.session_state["logout_click"] = True

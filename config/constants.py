@@ -1,8 +1,7 @@
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-APP_NAME = "MyBankLoan AI"
-PASSWORD = "Mybankloan.ai@2023"
+APP_NAME = "Bank Statement Analyser"
 SUPPORTED_BANKS = ["HDFC Bank"]
 PAGE_OPTIONS = [
     "Dashboard",

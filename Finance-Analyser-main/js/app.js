@@ -1,6 +1,5 @@
 // Global Application State
 const state = {
-    loggedIn: false,
     activePage: 'hub', // 'hub', 'analyzer', 'calculator'
     activeSubtab: 'dashboard',
     activeCalculator: null,
@@ -17,50 +16,10 @@ let abbChartInstance = null;
 // INITIALIZER
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-    initAuth();
     initNavigation();
     initUploadListener();
+    showPage('hub');
 });
-
-// ==========================================
-// AUTHENTICATION MANAGEMENT
-// ==========================================
-function initAuth() {
-    const isAuth = sessionStorage.getItem("mybankloan_auth");
-    if (isAuth === "true") {
-        state.loggedIn = true;
-        document.getElementById("login-gate").classList.add("hidden");
-        document.getElementById("main-workspace").classList.remove("hidden");
-        showPage('hub');
-    }
-
-    const loginForm = document.getElementById("login-form");
-    loginForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const passwordInput = document.getElementById("password").value;
-        const errorDiv = document.getElementById("login-error");
-
-        if (passwordInput === "Mybankloan.ai@2023") {
-            sessionStorage.setItem("mybankloan_auth", "true");
-            state.loggedIn = true;
-            errorDiv.classList.add("hidden");
-            document.getElementById("login-gate").classList.add("hidden");
-            document.getElementById("main-workspace").classList.remove("hidden");
-            showPage('hub');
-        } else {
-            errorDiv.classList.remove("hidden");
-        }
-    });
-
-    const logoutBtn = document.getElementById("logout-btn");
-    logoutBtn.addEventListener("click", () => {
-        sessionStorage.removeItem("mybankloan_auth");
-        state.loggedIn = false;
-        document.getElementById("login-gate").classList.remove("hidden");
-        document.getElementById("main-workspace").classList.add("hidden");
-        document.getElementById("password").value = "";
-    });
-}
 
 // ==========================================
 // ROUTING & NAVIGATION
