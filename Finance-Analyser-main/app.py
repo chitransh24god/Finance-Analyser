@@ -15,15 +15,13 @@ from utils.logger import log_info, log_warning, log_error, get_logs, clear_logs
 
 # Page configurations
 st.set_page_config(
-    page_title="MyBankLoan AI - Professional Loan Analyzer",
+    page_title="Bank Statement Analyser",
     page_icon="💳",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 # Initialize Session States
-if "logged_in" not in st.session_state:
-    st.session_state["logged_in"] = False
 if "active_page" not in st.session_state:
     st.session_state["active_page"] = "Dashboard"
 if "parsed_data" not in st.session_state:
@@ -178,39 +176,6 @@ def fmt_currency(val):
         return str(val)
 
 # ===================================================
-# LOGIN PAGE
-# ===================================================
-def show_login_page():
-    st.markdown("<div style='height: 100px;'></div>", unsafe_allow_html=True)
-    
-    col1, col2, col3 = st.columns([1, 1.8, 1])
-    
-    with col2:
-        st.markdown(
-            """
-            <div style='background-color: #F8F9FC; padding: 40px; border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0 4px 6px rgba(0,0,0,0.02);'>
-                <h2 style='text-align: center; color: #2563EB; margin-bottom: 10px; font-weight: 800;'>MyBankLoan AI</h2>
-                <p style='text-align: center; color: #6B7280; font-size: 14px; margin-bottom: 30px;'>Professional Loan Analyzer - Version V3.0</p>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-        
-        # Streamlit input box inside card spacing
-        with st.form("login_form"):
-            password_input = st.text_input("Application Password", type="password", placeholder="Enter authorization key")
-            submitted = st.form_submit_button("Authenticate & Enter")
-            
-            if submitted:
-                if password_input == "Mybankloan.ai@2023":
-                    st.session_state["logged_in"] = True
-                    log_info("Successful user authentication.")
-                    st.rerun()
-                else:
-                    st.error("Access Denied: Incorrect Password.")
-                    log_error("Failed login attempt.")
-
-# ===================================================
 # PDF PARSING & PROCESSING PIPELINE
 # ===================================================
 def process_pdf_statement(file_bytes, filename, password=None):
@@ -284,7 +249,7 @@ def show_app_interface():
         """
         <div class="app-header">
             <div class="app-title">
-                <span>💳</span> MyBankLoan AI <span style="font-size:12px; font-weight:500; color:#6B7280; padding-left:10px; border-left:1px solid #E5E7EB;">PROFESSIONAL LOAN ANALYZER V3</span>
+                <span>💳</span> Bank Statement Analyser <span style="font-size:12px; font-weight:500; color:#6B7280; padding-left:10px; border-left:1px solid #E5E7EB;">FINANCIAL ANALYSIS</span>
             </div>
             <div style="color: #6B7280; font-size: 14px; font-weight: 500;">
                 Role: Credit Underwriter & Analyst
@@ -299,7 +264,7 @@ def show_app_interface():
         st.markdown(
             """
             <div style='text-align: center; margin-bottom: 25px;'>
-                <h3 style='color: #2563EB; font-weight: 800; margin:0;'>MyBankLoan AI</h3>
+                <h3 style='color: #2563EB; font-weight: 800; margin:0;'>Bank Statement Analyser</h3>
                 <span class='badge badge-good'>Workspace Active</span>
             </div>
             <hr style='margin: 10px 0;'/>
@@ -325,16 +290,6 @@ def show_app_interface():
                 if st.button(label, key=f"nav_{page_id}"):
                     st.session_state["active_page"] = page_id
                     st.rerun()
-                    
-        st.markdown("<div style='height: 60px;'></div>", unsafe_allow_html=True)
-        
-        # Logout button
-        if st.button("🚪 Logout", key="logout_btn"):
-            st.session_state["logged_in"] = False
-            st.session_state["parsed_data"] = None
-            log_info("User logged out.")
-            st.rerun()
-            
     # Page routers
     if st.session_state["active_page"] == "Dashboard":
         render_dashboard_page()
@@ -868,10 +823,7 @@ def render_settings_page():
 # APPLICATION INITIALIZER
 # ===================================================
 def main():
-    if not st.session_state["logged_in"]:
-        show_login_page()
-    else:
-        show_app_interface()
+    show_app_interface()
 
 if __name__ == "__main__":
     main()

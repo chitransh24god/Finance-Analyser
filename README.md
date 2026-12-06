@@ -1,4 +1,4 @@
-# MyBankLoan AI - Professional Loan Analyzer (V3)
+# Bank Statement Analyser
 
 A high-performance Credit Underwriting, Financial Verification, and Loan Assessment dashboard designed for Banks, NBFCs, DSA Teams, and Loan Officers. 
 
@@ -132,7 +132,7 @@ No changes are required in the core UI (`app.py`), the ABB calculator (`abb_calc
 2. Log in to [Streamlit Community Cloud](http://share.streamlit.io/).
 3. Connect your GitHub repository and specify `app.py` as the entrypoint file.
 4. Set the Streamlit theme to **Light** in your app settings (or configure `.streamlit/config.toml` to enforce a light theme).
-5. Deploy. The password `Mybankloan.ai@2023` serves as the login gate.
+5. Deploy. The dashboard opens directly without an application login.
 
 ---
 

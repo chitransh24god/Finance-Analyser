@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyBankLoan AI - Professional Loan Analyzer & Statement Suite</title>
+    <title>Bank Statement Analyser</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -29,38 +29,9 @@
     <div class="ambient-blob-2 pointer-events-none z-0"></div>
 
     <!-- ========================================== -->
-    <!-- LOGIN GATE -->
-    <!-- ========================================== -->
-    <div id="login-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/10 backdrop-blur-xl px-4">
-        <div class="w-full max-w-md bg-white/90 backdrop-blur-2xl rounded-3xl shadow-2xl border border-white/80 p-8 relative overflow-hidden">
-            <div class="text-center mb-8 relative z-10">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-3xl mb-4 shadow-lg shadow-purple-500/30">
-                    <i class="fa-solid fa-chart-pie"></i>
-                </div>
-                <h2 class="text-2xl font-black tracking-tight text-slate-900">MyBankLoan AI</h2>
-                <p class="text-xs text-purple-600 font-semibold mt-1">Professional Bank Statement Analyzer & Underwriting Suite</p>
-            </div>
-            
-            <form id="login-form" class="space-y-6 relative z-10">
-                <div>
-                    <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Authorization Key</label>
-                    <input type="password" id="password" required placeholder="Enter passcode" 
-                        class="w-full px-4 py-3.5 rounded-2xl border border-purple-100 bg-purple-50/30 focus:outline-none focus:ring-4 focus:ring-purple-500/10 focus:border-purple-400 transition-all font-medium text-slate-800">
-                </div>
-                <button type="submit" class="w-full text-white font-bold py-4 rounded-2xl shadow-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:-translate-y-0.5 shadow-purple-500/30">
-                    Authenticate & Enter Workspace
-                </button>
-                <div id="login-error" class="hidden text-center text-sm font-semibold text-rose-600 mt-2">
-                    Access Denied: Incorrect Password.
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
     <!-- MAIN BENTO WORKSPACE CANVAS -->
     <!-- ========================================== -->
-    <div id="main-workspace" class="hidden app-frame-container flex z-10 relative">
+    <div id="main-workspace" class="app-frame-container flex z-10 relative">
         
         <!-- Left Rounded Vertical Sidebar -->
         <aside class="w-72 sidebar-container flex-shrink-0 flex flex-col justify-between">
@@ -72,8 +43,8 @@
                             <i class="fa-solid fa-shapes"></i>
                         </div>
                         <div class="sidebar-text-hide">
-                            <h1 class="font-extrabold text-base text-slate-900 leading-tight">MyBankLoan</h1>
-                            <span class="text-[11px] font-bold text-indigo-600">v3.4 suite</span>
+                            <h1 class="font-extrabold text-base text-slate-900 leading-tight">Bank Statement Analyser</h1>
+                            <span class="text-[11px] font-bold text-indigo-600">Financial Analysis</span>
                         </div>
                     </div>
                     <button id="toggle-sidebar-btn" onclick="toggleSidebar()" class="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white flex items-center justify-center transition-all shadow-sm flex-shrink-0" title="Toggle Sidebar">
@@ -170,7 +141,7 @@
                 </div>
             </div>
 
-            <!-- Role & Logout -->
+            <!-- Analyst role -->
             <div class="pt-4 border-t border-purple-100/60 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold flex-shrink-0">CU</div>
@@ -179,9 +150,6 @@
                         <div class="text-[10px] font-semibold text-slate-400">Senior Analyst</div>
                     </div>
                 </div>
-                <button id="logout-btn" class="w-8 h-8 rounded-full hover:bg-purple-100 text-slate-400 hover:text-purple-600 flex items-center justify-center transition-all flex-shrink-0">
-                    <i class="fa-solid fa-right-from-bracket text-xs"></i>
-                </button>
             </div>
         </aside>
 
