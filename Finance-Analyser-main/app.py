@@ -15,7 +15,7 @@ from utils.logger import log_info, log_warning, log_error, get_logs, clear_logs
 
 # Page configurations
 st.set_page_config(
-    page_title="MyBankLoan AI - Professional Loan Analyzer",
+    page_title="",
     page_icon="💳",
     layout="wide",
     initial_sidebar_state="expanded"
