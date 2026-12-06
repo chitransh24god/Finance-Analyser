@@ -257,6 +257,9 @@ function styleDataGrid(ws, numericColIndexes, fontName, zebraColor) {
 }
 
 function exportExcel() {
+    if (typeof closeMobileSidebar === "function") {
+        closeMobileSidebar();
+    }
     if (typeof downloadReport === "function") {
         downloadReport("consolidated_full");
     } else {

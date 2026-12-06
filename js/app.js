@@ -36,6 +36,32 @@ function toggleSidebar() {
     }
 }
 
+function openMobileSidebar() {
+    const sidebar = document.getElementById("app-sidebar") || document.querySelector(".sidebar-container");
+    const backdrop = document.getElementById("mobile-sidebar-backdrop");
+    if (sidebar) sidebar.classList.add("mobile-open");
+    if (backdrop) backdrop.classList.remove("hidden");
+}
+
+function closeMobileSidebar() {
+    const sidebar = document.getElementById("app-sidebar") || document.querySelector(".sidebar-container");
+    const backdrop = document.getElementById("mobile-sidebar-backdrop");
+    if (sidebar) sidebar.classList.remove("mobile-open");
+    if (backdrop) backdrop.classList.add("hidden");
+}
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024) {
+        closeMobileSidebar();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        closeMobileSidebar();
+    }
+});
+
 // ==========================================
 // INITIALIZER
 // ==========================================
@@ -49,11 +75,13 @@ document.addEventListener("DOMContentLoaded", () => {
 // AUTHENTICATION MANAGEMENT
 // ==========================================
 function initAuth() {
+    const loginGate = document.getElementById("login-gate");
+    const mainWorkspace = document.getElementById("main-workspace");
     const isAuth = sessionStorage.getItem("mybankloan_auth");
     if (isAuth === "true") {
         state.loggedIn = true;
-        document.getElementById("login-gate").classList.add("hidden");
-        document.getElementById("main-workspace").classList.remove("hidden");
+        if (loginGate) loginGate.classList.add("hidden");
+        if (mainWorkspace) mainWorkspace.classList.remove("hidden");
         showPage('analyzer');
     }
 
@@ -67,12 +95,12 @@ function initAuth() {
             if (passwordInput === "Mybankloan.ai@2023") {
                 sessionStorage.setItem("mybankloan_auth", "true");
                 state.loggedIn = true;
-                errorDiv.classList.add("hidden");
-                document.getElementById("login-gate").classList.add("hidden");
-                document.getElementById("main-workspace").classList.remove("hidden");
+                if (errorDiv) errorDiv.classList.add("hidden");
+                if (loginGate) loginGate.classList.add("hidden");
+                if (mainWorkspace) mainWorkspace.classList.remove("hidden");
                 showPage('analyzer');
             } else {
-                errorDiv.classList.remove("hidden");
+                if (errorDiv) errorDiv.classList.remove("hidden");
             }
         });
     }
@@ -82,9 +110,12 @@ function initAuth() {
         logoutBtn.addEventListener("click", () => {
             sessionStorage.removeItem("mybankloan_auth");
             state.loggedIn = false;
-            document.getElementById("login-gate").classList.remove("hidden");
-            document.getElementById("main-workspace").classList.add("hidden");
-            document.getElementById("password").value = "";
+            if (loginGate) {
+                loginGate.classList.remove("hidden");
+                if (mainWorkspace) mainWorkspace.classList.add("hidden");
+            }
+            const pwdEl = document.getElementById("password");
+            if (pwdEl) pwdEl.value = "";
         });
     }
 }
@@ -120,6 +151,7 @@ function showPage(pageId) {
 // ==========================================
 function switchSubtab(subtabId) {
     state.activeSubtab = subtabId;
+    closeMobileSidebar();
 
     document.querySelectorAll(".nav-pill-btn").forEach(btn => {
         btn.classList.remove("active");
@@ -504,16 +536,6 @@ function finalizeConsolidatedStatements() {
         evaluatedAccounts
     };
 
-let landingTargetMode = "abb";
-
-function triggerLandingUpload(targetMode) {
-    landingTargetMode = targetMode;
-    const fileInput = document.getElementById("statement-upload");
-    if (fileInput) {
-        fileInput.click();
-    }
-}
-
     populateAccountViewSelector(state.parsedStatementsList);
     renderAnalyzerDashboard(state.parsedData);
     renderAccountComparisonTab();
@@ -530,12 +552,22 @@ function triggerLandingUpload(targetMode) {
     document.getElementById("statement-upload").value = "";
 }
 
+let landingTargetMode = "abb";
+
+function triggerLandingUpload(targetMode) {
+    landingTargetMode = targetMode;
+    const fileInput = document.getElementById("statement-upload");
+    if (fileInput) {
+        fileInput.click();
+    }
+}
+
 function populateAccountViewSelector(statementsList) {
     const selector = document.getElementById("account-view-selector");
     const pillsContainer = document.getElementById("dashboard-bank-pills");
 
     if (selector) {
-        selector.innerHTML = `<option value="consolidated">🌐 All Accounts (Consolidated View)</option>`;
+        selector.innerHTML = `<option value="consolidated">🌐 All Accounts</option>`;
     }
 
     if (pillsContainer) {
@@ -554,7 +586,7 @@ function populateAccountViewSelector(statementsList) {
             if (selector) {
                 const option = document.createElement("option");
                 option.value = st.filename;
-                option.innerText = `🏦 Account ${idx + 1}: ${bankName} (${accNum})`;
+                option.innerText = `🏦 ${bankName} (${accNum})`;
                 selector.appendChild(option);
             }
 

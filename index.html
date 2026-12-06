@@ -22,7 +22,7 @@
     <!-- Custom Soft-Lilac Bento-Grid CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="antialiased h-screen w-screen overflow-hidden">
+<body class="antialiased min-h-screen w-full overflow-x-hidden">
 
     <!-- Ambient Soft-Lilac Background Glow -->
     <div class="ambient-blob-1 pointer-events-none z-0"></div>
@@ -36,22 +36,28 @@
     <!-- ========================================== -->
     <div id="main-workspace" class="app-frame-container flex z-10 relative">
         
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden lg:hidden"></div>
+
         <!-- Left Rounded Vertical Sidebar -->
-        <aside class="w-72 sidebar-container flex-shrink-0 flex flex-col justify-between">
+        <aside id="app-sidebar" class="w-72 sidebar-container flex-shrink-0 flex flex-col justify-between">
             <div class="space-y-6">
                 <!-- Brand Badge & Collapse Toggle -->
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-lg shadow-md shadow-purple-400/30 flex-shrink-0">
                             <i class="fa-solid fa-shapes"></i>
                         </div>
-                        <div class="sidebar-text-hide">
-                            <h1 class="font-extrabold text-base text-slate-900 leading-tight">Bank Statement Analyser</h1>
+                        <div class="sidebar-text-hide min-w-0">
+                            <h1 class="font-extrabold text-base text-slate-900 leading-tight truncate">Bank Statement Analyser</h1>
                             <span class="text-[11px] font-bold text-indigo-600">v3.4 suite</span>
                         </div>
                     </div>
-                    <button id="toggle-sidebar-btn" onclick="toggleSidebar()" class="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white flex items-center justify-center transition-all shadow-sm flex-shrink-0" title="Toggle Sidebar">
+                    <button id="toggle-sidebar-btn" onclick="toggleSidebar()" class="hidden lg:flex w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white items-center justify-center transition-all shadow-sm flex-shrink-0" title="Toggle Sidebar">
                         <i id="toggle-sidebar-icon" class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button id="close-mobile-sidebar-btn" onclick="closeMobileSidebar()" class="flex lg:hidden w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white items-center justify-center transition-all shadow-sm flex-shrink-0" aria-label="Close menu" title="Close Menu">
+                        <i class="fa-solid fa-xmark text-sm"></i>
                     </button>
                 </div>
 
@@ -163,29 +169,41 @@
         <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
             
             <!-- Tier 1 Top Header Bar (Ultra-Spacious Action Header) -->
-            <header class="h-20 px-8 flex items-center justify-between border-b border-white/60 bg-white/40 backdrop-blur-2xl flex-shrink-0 z-20">
-                <!-- Left Section: Integrated Time, Weather & Status Pill -->
-                <div class="flex items-center gap-3">
-                    <div class="header-widget-pill flex items-center gap-2.5 px-4 py-2 bg-white/80 border border-indigo-100/80 shadow-sm text-xs font-bold text-slate-700">
+            <header class="px-3 sm:px-6 lg:px-8 py-3 lg:py-0 lg:h-20 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4 border-b border-white/60 bg-white/40 backdrop-blur-2xl flex-shrink-0 z-20">
+                <!-- Left Section: Mobile Menu + Brand + Integrated Time, Weather & Status Pill -->
+                <div class="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 w-full lg:w-auto">
+                    <div class="flex items-center gap-2.5 min-w-0 lg:hidden">
+                        <button id="mobile-menu-btn" onclick="openMobileSidebar()" class="w-9 h-9 rounded-xl bg-white/90 border border-indigo-100 text-indigo-600 flex items-center justify-center shadow-sm flex-shrink-0 active:scale-95 transition-transform" aria-label="Open menu">
+                            <i class="fa-solid fa-bars text-sm"></i>
+                        </button>
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-xs shadow-sm flex-shrink-0">
+                                <i class="fa-solid fa-shapes"></i>
+                            </div>
+                            <span class="font-extrabold text-sm text-slate-900 truncate">Statement Analyser</span>
+                        </div>
+                    </div>
+
+                    <div class="header-widget-pill flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-white/80 border border-indigo-100/80 shadow-sm text-[11px] sm:text-xs font-bold text-slate-700 flex-shrink-0">
                         <i class="fa-regular fa-clock text-indigo-600"></i>
                         <span id="header-live-time">12:45 PM</span>
-                        <span class="text-slate-300">|</span>
-                        <span id="header-live-date" class="text-slate-500 font-semibold">5 Dec, Mon</span>
-                        <i class="fa-solid fa-cloud text-indigo-400 text-[11px] ml-1"></i>
-                        <span class="text-slate-500 font-semibold">16°C</span>
+                        <span class="hidden sm:inline text-slate-300">|</span>
+                        <span id="header-live-date" class="hidden sm:inline text-slate-500 font-semibold">5 Dec, Mon</span>
+                        <i class="hidden md:inline fa-solid fa-cloud text-indigo-400 text-[11px] ml-1"></i>
+                        <span class="hidden md:inline text-slate-500 font-semibold">16°C</span>
                     </div>
-                    <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-xs font-extrabold">
+                    <div class="hidden 2xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-xs font-extrabold whitespace-nowrap flex-shrink-0">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>AI Engine Active</span>
                     </div>
                 </div>
 
                 <!-- Right Section: Action Controls (Bank Format, Account Selector, Upload Button) -->
-                <div class="flex items-center gap-3">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-2 sm:gap-3 w-full lg:w-auto flex-shrink-0">
                     <!-- Bank Format Selection Pill Dropdown -->
-                    <div class="relative">
-                        <select id="bank-selector" class="pl-4 pr-9 py-2.5 rounded-full border border-indigo-200/80 bg-white/90 font-bold text-xs text-slate-700 focus:outline-none appearance-none cursor-pointer shadow-sm hover:border-indigo-400 transition-all">
-                            <option value="" disabled selected>🏦 Select Bank (Required)</option>
+                    <div class="relative col-span-1 sm:w-auto min-w-0">
+                        <select id="bank-selector" class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 rounded-full border border-indigo-200/80 bg-white/90 font-bold text-xs text-slate-700 focus:outline-none cursor-pointer shadow-sm hover:border-indigo-400 transition-all">
+                            <option value="" disabled selected>🏦 Select Bank *</option>
                             <option value="sbi">State Bank of India (SBI)</option>
                             <option value="axis">Axis Bank</option>
                             <option value="canara">Canara Bank</option>
@@ -202,19 +220,17 @@
                             <option value="yes">Yes Bank</option>
                             <option value="kalupur">Kalupur Bank</option>
                         </select>
-                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-3.5 text-[10px] text-slate-400 pointer-events-none"></i>
                     </div>
 
                     <!-- Account View Dropdown Selector -->
-                    <div class="relative">
-                        <select id="account-view-selector" onchange="filterDashboardByAccount(this.value)" class="pl-4 pr-9 py-2.5 rounded-full border border-indigo-200/80 bg-white/90 font-bold text-xs text-slate-700 focus:outline-none appearance-none cursor-pointer shadow-sm hover:border-indigo-400 transition-all">
+                    <div class="relative col-span-1 sm:w-auto min-w-0">
+                        <select id="account-view-selector" onchange="filterDashboardByAccount(this.value)" class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 rounded-full border border-indigo-200/80 bg-white/90 font-bold text-xs text-slate-700 focus:outline-none cursor-pointer shadow-sm hover:border-indigo-400 transition-all">
                             <option value="consolidated">🌐 All Accounts</option>
                         </select>
-                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-3.5 text-[10px] text-slate-400 pointer-events-none"></i>
                     </div>
 
                     <!-- Upload Action Button -->
-                    <label for="statement-upload" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-xs shadow-md shadow-indigo-500/25 hover:scale-105 transition-all cursor-pointer flex items-center gap-2">
+                    <label for="statement-upload" class="col-span-2 sm:col-span-1 justify-center px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-xs shadow-md shadow-indigo-500/25 hover:scale-105 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-plus text-xs"></i>
                         <span>Add Statement(s)</span>
                     </label>
@@ -223,11 +239,11 @@
             </header>
 
             <!-- Scrollable Workspace Body -->
-            <div class="flex-1 overflow-y-auto p-8 space-y-6" id="workspace-content">
+            <div class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-8 space-y-4 sm:space-y-6" id="workspace-content">
 
                 <!-- Tier 2 Centered Floating Navigation Task Bar (Ultra-Spacious Glass Task Bar) -->
-                <div class="flex items-center justify-center py-1">
-                    <div class="nav-floating-bar">
+                <div class="flex items-center justify-start md:justify-center py-1 w-full overflow-x-auto no-scrollbar">
+                    <div class="nav-floating-bar md:mx-auto">
                         <button class="nav-pill-btn active" onclick="switchSubtab('dashboard')">
                             <i class="fa-solid fa-house"></i>
                             <span>Dashboard</span>
@@ -259,32 +275,32 @@
                 </div>
 
                 <!-- Phase 1: Starting Landing View (Before Statements are Uploaded) -->
-                <div id="landing-phase" class="flex flex-col items-center justify-center py-12 px-4 space-y-8 text-center animate-fade-in">
+                <div id="landing-phase" class="flex flex-col items-center justify-center py-4 sm:py-10 lg:py-12 px-1 sm:px-4 space-y-6 sm:space-y-8 text-center animate-fade-in">
                     <!-- Hero Welcome Header -->
                     <div class="max-w-2xl space-y-3">
-                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-3xl shadow-xl shadow-indigo-500/30 mb-2">
+                        <div class="inline-flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-2xl sm:text-3xl shadow-xl shadow-indigo-500/30 mb-1 sm:mb-2">
                             <i class="fa-solid fa-file-invoice-dollar"></i>
                         </div>
-                        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
                             Financial Statement Analyser
                         </h2>
-                        <p class="text-sm font-semibold text-slate-500 max-w-lg mx-auto leading-relaxed">
+                        <p class="text-xs sm:text-sm font-semibold text-slate-500 max-w-lg mx-auto leading-relaxed">
                             Upload single or multiple bank statement PDFs to extract 6-month ABB, lowest & highest balances, credit risk ratings, and side-by-side account comparison.
                         </p>
                     </div>
 
                     <!-- Dual Option Action Cards Grid (Option 1: ABB Analysis vs Option 2: Multi-PDF Comparison) -->
-                    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left">
                         <!-- Option 1 Card: ABB & Statement Analysis -->
-                        <div class="bento-card border-2 border-dashed border-indigo-300 hover:border-indigo-600 p-7 cursor-pointer group hover:shadow-2xl hover:shadow-indigo-500/15 transition-all duration-300 rounded-3xl bg-white/95 flex flex-col justify-between space-y-5" onclick="triggerLandingUpload('abb')">
+                        <div class="bento-card border-2 border-dashed border-indigo-300 hover:border-indigo-600 p-5 sm:p-7 cursor-pointer group hover:shadow-2xl hover:shadow-indigo-500/15 transition-all duration-300 rounded-3xl bg-white/95 flex flex-col justify-between space-y-4 sm:space-y-5" onclick="triggerLandingUpload('abb')">
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-2xl transition-all duration-300 shadow-md">
+                                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xl sm:text-2xl transition-all duration-300 shadow-md">
                                         <i class="fa-solid fa-chart-column"></i>
                                     </div>
                                     <span class="text-[10px] font-extrabold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full uppercase tracking-wider">Option 1</span>
                                 </div>
-                                <h3 class="font-extrabold text-slate-900 text-xl group-hover:text-indigo-600 transition-colors">ABB & Statement Analysis</h3>
+                                <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl group-hover:text-indigo-600 transition-colors">ABB & Statement Analysis</h3>
                                 <p class="text-xs font-semibold text-slate-500 leading-relaxed">
                                     Extract 1M, 3M, 6M Average Bank Balances (ABB), highest & lowest balances, risk ratings, and full transaction ledgers.
                                 </p>
@@ -298,22 +314,22 @@
                         </div>
 
                         <!-- Option 2 Card: Multi-Account Side-by-Side Comparison -->
-                        <div class="bento-card border-2 border-dashed border-purple-300 hover:border-purple-600 p-7 cursor-pointer group hover:shadow-2xl hover:shadow-purple-500/15 transition-all duration-300 rounded-3xl bg-white/95 flex flex-col justify-between space-y-5" onclick="triggerLandingUpload('comparison')">
+                        <div class="bento-card border-2 border-dashed border-purple-300 hover:border-purple-600 p-5 sm:p-7 cursor-pointer group hover:shadow-2xl hover:shadow-purple-500/15 transition-all duration-300 rounded-3xl bg-white/95 flex flex-col justify-between space-y-4 sm:space-y-5" onclick="triggerLandingUpload('comparison')">
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white flex items-center justify-center text-2xl transition-all duration-300 shadow-md">
+                                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white flex items-center justify-center text-xl sm:text-2xl transition-all duration-300 shadow-md">
                                         <i class="fa-solid fa-code-compare"></i>
                                     </div>
                                     <span class="text-[10px] font-extrabold bg-purple-100 text-purple-700 px-3 py-1 rounded-full uppercase tracking-wider">Option 2</span>
                                 </div>
-                                <h3 class="font-extrabold text-slate-900 text-xl group-hover:text-purple-600 transition-colors">Multi-Account Comparison</h3>
+                                <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl group-hover:text-purple-600 transition-colors">Multi-Account Comparison</h3>
                                 <p class="text-xs font-semibold text-slate-500 leading-relaxed">
                                     Upload 2 or more bank statements to compare ABB, health scores, cash flows, and discover the #1 Superior Account.
                                 </p>
                             </div>
                             <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
                                 <span class="text-xs font-bold text-purple-600 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-layer-group"></i> Upload 2+ PDFs (Hold CTRL)
+                                    <i class="fa-solid fa-layer-group"></i> Select 2+ PDFs
                                 </span>
                                 <i class="fa-solid fa-arrow-right text-xs text-purple-400 group-hover:translate-x-1 transition-transform"></i>
                             </div>
@@ -337,93 +353,93 @@
                 </div>
 
                 <!-- Phase 2: Main Analyzer Content Workspace (Hidden Until PDF Uploaded) -->
-                <div id="analyzer-results" class="hidden space-y-6">
+                <div id="analyzer-results" class="hidden space-y-4 sm:space-y-6">
 
                     <!-- SUBTAB: BENTO DASHBOARD (Matching Reference Image Layout) -->
-                    <div id="subtab-dashboard" class="subtab-content space-y-6">
+                    <div id="subtab-dashboard" class="subtab-content space-y-4 sm:space-y-6">
                         
                         <!-- Account Identity & Bank Metadata Hero Card Grid -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-6">
                             <!-- Card 1: Account Holder Name -->
-                            <div class="bento-card bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-white border border-indigo-200/80 shadow-md">
-                                <div class="flex items-center justify-between">
+                            <div class="bento-card bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-white border border-indigo-200/80 shadow-md min-w-0">
+                                <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Account Holder Name</span>
-                                    <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs">
+                                    <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs flex-shrink-0">
                                         <i class="fa-solid fa-user"></i>
                                     </div>
                                 </div>
-                                <div id="meta-name" class="text-xl font-black text-slate-900 mt-2 truncate">Not Available</div>
+                                <div id="meta-name" class="text-lg sm:text-xl font-black text-slate-900 mt-2 truncate">Not Available</div>
                                 <div class="text-[11px] font-bold text-slate-400 mt-1 flex items-center gap-1">
                                     <i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Verified Customer Identity
                                 </div>
                             </div>
 
                             <!-- Card 2: Account Number -->
-                            <div class="bento-card bg-gradient-to-br from-purple-500/10 via-indigo-500/5 to-white border border-purple-200/80 shadow-md">
-                                <div class="flex items-center justify-between">
+                            <div class="bento-card bg-gradient-to-br from-purple-500/10 via-indigo-500/5 to-white border border-purple-200/80 shadow-md min-w-0">
+                                <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Account Number</span>
-                                    <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xs">
+                                    <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xs flex-shrink-0">
                                         <i class="fa-solid fa-hashtag"></i>
                                     </div>
                                 </div>
-                                <div id="meta-account" class="text-xl font-black text-slate-900 mt-2 truncate">Not Available</div>
+                                <div id="meta-account" class="text-lg sm:text-xl font-black text-slate-900 mt-2 truncate">Not Available</div>
                                 <div class="text-[11px] font-bold text-slate-400 mt-1 flex items-center gap-1">
                                     <i class="fa-solid fa-shield-halved text-purple-500 text-[10px]"></i> Authenticated Bank Ledger
                                 </div>
                             </div>
 
                             <!-- Card 3: Bank Name & Statement Period -->
-                            <div class="bento-card bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-white border border-emerald-200/80 shadow-md">
-                                <div class="flex items-center justify-between">
+                            <div class="bento-card bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-white border border-emerald-200/80 shadow-md min-w-0">
+                                <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Bank Statement Source</span>
-                                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
+                                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs flex-shrink-0">
                                         <i class="fa-solid fa-building-columns"></i>
                                     </div>
                                 </div>
-                                <div id="meta-bank" class="text-xl font-black text-slate-900 mt-2 truncate">Auto-Detected</div>
+                                <div id="meta-bank" class="text-lg sm:text-xl font-black text-slate-900 mt-2 truncate">Auto-Detected</div>
                                 <div id="meta-period" class="text-[11px] font-bold text-slate-500 mt-1 truncate">Period: Not Available</div>
                             </div>
                         </div>
 
                         <!-- Primary High-Impact ABB Showcase Hero Card Grid (1M, 3M & 6M Average Bank Balance) -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-6">
                             <!-- 1-Month ABB Card -->
-                            <div class="bento-card bg-gradient-to-br from-purple-600 via-indigo-600 to-violet-700 text-white shadow-xl shadow-indigo-500/20 border-0 transform hover:-translate-y-1 transition-all">
-                                <div class="flex items-center justify-between text-xs font-bold text-purple-200 mb-1">
+                            <div class="bento-card bg-gradient-to-br from-purple-600 via-indigo-600 to-violet-700 text-white shadow-xl shadow-indigo-500/20 border-0 transform hover:-translate-y-1 transition-all min-w-0">
+                                <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold text-purple-200 mb-1">
                                     <span class="flex items-center gap-2 font-extrabold uppercase tracking-wider text-[11px] text-white">
                                         <i class="fa-solid fa-chart-line text-purple-300"></i> 1-Month Average (ABB)
                                     </span>
                                     <span class="text-[10px] font-extrabold bg-white/20 text-white px-2.5 py-0.5 rounded-full backdrop-blur-md">Latest 30 Days</span>
                                 </div>
-                                <div id="hero-abb-1m" class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">₹0.00</div>
+                                <div id="hero-abb-1m" class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2 tracking-tight break-words">₹0.00</div>
                                 <div class="text-[11px] font-semibold text-purple-100 mt-2 flex items-center gap-1.5">
                                     <i class="fa-solid fa-calendar-check text-purple-300"></i> Short-Term Daily Closing Liquidity
                                 </div>
                             </div>
 
                             <!-- 3-Month ABB Card -->
-                            <div class="bento-card bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-800 text-white shadow-xl shadow-purple-500/20 border-0 transform hover:-translate-y-1 transition-all">
-                                <div class="flex items-center justify-between text-xs font-bold text-indigo-200 mb-1">
+                            <div class="bento-card bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-800 text-white shadow-xl shadow-purple-500/20 border-0 transform hover:-translate-y-1 transition-all min-w-0">
+                                <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold text-indigo-200 mb-1">
                                     <span class="flex items-center gap-2 font-extrabold uppercase tracking-wider text-[11px] text-white">
                                         <i class="fa-solid fa-layer-group text-indigo-300"></i> 3-Month Average (ABB)
                                     </span>
                                     <span class="text-[10px] font-extrabold bg-white/20 text-white px-2.5 py-0.5 rounded-full backdrop-blur-md">Quarterly Run</span>
                                 </div>
-                                <div id="hero-abb-3m" class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">₹0.00</div>
+                                <div id="hero-abb-3m" class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2 tracking-tight break-words">₹0.00</div>
                                 <div class="text-[11px] font-semibold text-indigo-100 mt-2 flex items-center gap-1.5">
                                     <i class="fa-solid fa-shield-check text-indigo-300"></i> Medium-Term Stability Benchmark
                                 </div>
                             </div>
 
                             <!-- 6-Month ABB Card (Primary Underwriting Hero Card) -->
-                            <div class="bento-card bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl shadow-slate-900/30 border border-slate-700/60 transform hover:-translate-y-1 transition-all">
-                                <div class="flex items-center justify-between text-xs font-bold text-slate-300 mb-1">
+                            <div class="bento-card bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl shadow-slate-900/30 border border-slate-700/60 transform hover:-translate-y-1 transition-all min-w-0">
+                                <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold text-slate-300 mb-1">
                                     <span class="flex items-center gap-2 font-extrabold uppercase tracking-wider text-[11px] text-emerald-400">
                                         <i class="fa-solid fa-award text-emerald-400"></i> 6-Month Average (ABB)
                                     </span>
                                     <span class="text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full border border-emerald-500/30">Primary Underwriting</span>
                                 </div>
-                                <div id="hero-abb-6m" class="text-3xl sm:text-4xl font-black text-emerald-400 mt-2 tracking-tight">₹0.00</div>
+                                <div id="hero-abb-6m" class="text-2xl sm:text-3xl lg:text-4xl font-black text-emerald-400 mt-2 tracking-tight break-words">₹0.00</div>
                                 <div class="text-[11px] font-semibold text-slate-300 mt-2 flex items-center gap-1.5">
                                     <i class="fa-solid fa-circle-check text-emerald-400"></i> Key Loan Eligibility Standard Metric
                                 </div>
@@ -431,86 +447,86 @@
                         </div>
                         
                         <!-- Balance Extremes Trio Card Grid (Latest, Highest & Lowest Balance) -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-6">
                             <!-- Latest / Closing Balance -->
-                            <div class="bento-card bg-gradient-to-br from-indigo-50/90 to-white border-indigo-100">
-                                <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
+                            <div class="bento-card bg-gradient-to-br from-indigo-50/90 to-white border-indigo-100 min-w-0">
+                                <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold text-slate-400 mb-1">
                                     <span class="flex items-center gap-1.5 text-indigo-600 font-extrabold uppercase tracking-wider text-[11px]">
                                         <i class="fa-solid fa-wallet"></i> Latest Closing Balance
                                     </span>
                                     <span class="text-[10px] font-extrabold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">Statement End</span>
                                 </div>
-                                <div id="kpi-latest-balance" class="text-2xl font-black text-slate-900 mt-1">₹0.00</div>
+                                <div id="kpi-latest-balance" class="text-xl sm:text-2xl font-black text-slate-900 mt-1 break-words">₹0.00</div>
                             </div>
 
                             <!-- Highest Balance Reached -->
-                            <div class="bento-card bg-gradient-to-br from-emerald-50/90 to-white border-emerald-100">
-                                <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
+                            <div class="bento-card bg-gradient-to-br from-emerald-50/90 to-white border-emerald-100 min-w-0">
+                                <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold text-slate-400 mb-1">
                                     <span class="flex items-center gap-1.5 text-emerald-600 font-extrabold uppercase tracking-wider text-[11px]">
                                         <i class="fa-solid fa-arrow-trend-up"></i> Highest Balance Reached
                                     </span>
                                     <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Peak Liquidity</span>
                                 </div>
-                                <div id="kpi-highest-balance" class="text-2xl font-black text-slate-900 mt-1">₹0.00</div>
+                                <div id="kpi-highest-balance" class="text-xl sm:text-2xl font-black text-slate-900 mt-1 break-words">₹0.00</div>
                             </div>
 
                             <!-- Lowest / Minimum Balance -->
-                            <div class="bento-card bg-gradient-to-br from-rose-50/90 to-white border-rose-100">
-                                <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
+                            <div class="bento-card bg-gradient-to-br from-rose-50/90 to-white border-rose-100 min-w-0">
+                                <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold text-slate-400 mb-1">
                                     <span class="flex items-center gap-1.5 text-rose-600 font-extrabold uppercase tracking-wider text-[11px]">
                                         <i class="fa-solid fa-arrow-trend-down"></i> Minimum / Lowest Balance
                                     </span>
                                     <span id="lowest-balance-badge" class="text-[10px] font-extrabold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">Trough Dip</span>
                                 </div>
-                                <div id="kpi-lowest-balance" class="text-2xl font-black text-slate-900 mt-1">₹0.00</div>
+                                <div id="kpi-lowest-balance" class="text-xl sm:text-2xl font-black text-slate-900 mt-1 break-words">₹0.00</div>
                             </div>
                         </div>
                         
                         <!-- BENTO ROW 1: Quick Action Cards (Clean 2-Column Grid) -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5 lg:gap-6">
                             <!-- Bento Card 1: ABB Deep Analysis -->
-                            <div class="bento-card bento-card-lilac flex items-center justify-between cursor-pointer hover:border-purple-400 group" onclick="switchSubtab('abb')">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center text-xl shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform">
+                            <div class="bento-card bento-card-lilac flex items-center justify-between gap-3 cursor-pointer hover:border-purple-400 group" onclick="switchSubtab('abb')">
+                                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform flex-shrink-0">
                                         <i class="fa-solid fa-chart-column"></i>
                                     </div>
-                                    <div>
-                                        <h4 class="font-extrabold text-slate-900 text-base">ABB Deep Analysis</h4>
-                                        <p class="text-xs text-purple-700 font-semibold mt-0.5">Inspect daily balances & ledger continuity</p>
+                                    <div class="min-w-0">
+                                        <h4 class="font-extrabold text-slate-900 text-sm sm:text-base truncate">ABB Deep Analysis</h4>
+                                        <p class="text-xs text-purple-700 font-semibold mt-0.5 truncate">Inspect daily balances & ledger continuity</p>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-extrabold bg-white text-purple-700 px-2.5 py-1 rounded-full shadow-sm">View Ledgers</span>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <span class="hidden sm:inline-block text-[10px] font-extrabold bg-white text-purple-700 px-2.5 py-1 rounded-full shadow-sm">View Ledgers</span>
                                     <i class="fa-solid fa-chevron-right text-xs text-purple-400"></i>
                                 </div>
                             </div>
 
                             <!-- Bento Card 2: Risk & Underwriting Audit -->
-                            <div class="bento-card flex items-center justify-between cursor-pointer hover:border-indigo-400 group" onclick="switchSubtab('credit')">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-xl font-black shadow-sm group-hover:scale-105 transition-transform">
+                            <div class="bento-card flex items-center justify-between gap-3 cursor-pointer hover:border-indigo-400 group" onclick="switchSubtab('credit')">
+                                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-lg sm:text-xl font-black shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
                                         <span id="alerts-count-badge">0</span>
                                     </div>
-                                    <div>
-                                        <h4 class="font-extrabold text-slate-900 text-base">Risk & Underwriting Audit</h4>
-                                        <p class="text-xs text-slate-400 font-semibold mt-0.5">Bounces, overdrafts & cash flow risk score</p>
+                                    <div class="min-w-0">
+                                        <h4 class="font-extrabold text-slate-900 text-sm sm:text-base truncate">Risk & Underwriting Audit</h4>
+                                        <p class="text-xs text-slate-400 font-semibold mt-0.5 truncate">Bounces, overdrafts & cash flow risk score</p>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-extrabold bg-rose-50 text-rose-600 px-2.5 py-1 rounded-full border border-rose-100">Audit Status</span>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <span class="hidden sm:inline-block text-[10px] font-extrabold bg-rose-50 text-rose-600 px-2.5 py-1 rounded-full border border-rose-100">Audit Status</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-slate-400"></i>
                                 </div>
                             </div>
                         </div>
 
                         <!-- BENTO ROW 2: Analytical Cards (Matching Reference: Available Card Limit 75%, Monthly Rewards, Wave Trend Chart) -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-6">
                             
                             <!-- Bento Card 4: Donut Ring SVG Liquidity Gauge (Matching Reference: Available Debit Card Limit 75%) -->
                             <div class="bento-card flex flex-col justify-between space-y-4">
-                                <div class="flex items-center justify-between">
+                                <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-2">
-                                        <div class="w-7 h-7 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xs">
+                                        <div class="w-7 h-7 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xs flex-shrink-0">
                                             <i class="fa-solid fa-credit-card"></i>
                                         </div>
                                         <h4 class="font-extrabold text-slate-900 text-sm">Available Liquidity</h4>
@@ -519,63 +535,63 @@
                                 </div>
 
                                 <!-- SVG Donut Ring Chart -->
-                                <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+                                <div class="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto flex items-center justify-center">
                                     <svg class="w-full h-full donut-svg-gauge" viewBox="0 0 100 100">
                                         <circle class="donut-bg-circle" cx="50" cy="50" r="42" stroke-width="12" fill="transparent"></circle>
                                         <circle id="donut-fill-ring" class="donut-fill-circle" cx="50" cy="50" r="42" stroke-width="12" fill="transparent"></circle>
                                     </svg>
                                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                        <span id="donut-percentage-val" class="text-3xl font-black text-slate-900">75%</span>
+                                        <span id="donut-percentage-val" class="text-2xl sm:text-3xl font-black text-slate-900">75%</span>
                                         <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Health Index</span>
                                     </div>
                                 </div>
 
                                 <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
-                                    <button class="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50">
+                                    <button class="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 flex-shrink-0">
                                         <i class="fa-solid fa-plus text-[10px]"></i>
                                     </button>
-                                    <span class="text-slate-400 font-semibold text-[11px]">Evaluated from monthly ledgers</span>
-                                    <button class="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50">
+                                    <span class="text-slate-400 font-semibold text-[11px] text-center px-2">Evaluated from monthly ledgers</span>
+                                    <button class="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 flex-shrink-0">
                                         <i class="fa-solid fa-info text-[10px]"></i>
                                     </button>
                                 </div>
                             </div>
 
                             <!-- Bento Card 5: Underwriting & Loan Eligibility AI (Replacing duplicate ABB card) -->
-                            <div class="bento-card bg-gradient-to-br from-indigo-900 via-purple-950 to-slate-900 text-white flex flex-col justify-between space-y-4 shadow-xl border border-indigo-500/30">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-300 text-slate-950 flex items-center justify-center text-xs font-black shadow-md">
+                            <div class="bento-card bg-gradient-to-br from-indigo-900 via-purple-950 to-slate-900 text-white flex flex-col justify-between space-y-4 shadow-xl border border-indigo-500/30 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-300 text-slate-950 flex items-center justify-center text-xs font-black shadow-md flex-shrink-0">
                                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                                         </div>
-                                        <div>
-                                            <h4 class="font-extrabold text-white text-sm leading-tight">Loan Eligibility AI</h4>
+                                        <div class="min-w-0">
+                                            <h4 class="font-extrabold text-white text-sm leading-tight truncate">Loan Eligibility AI</h4>
                                             <span class="text-[10px] font-semibold text-indigo-300">Underwriting Assessment</span>
                                         </div>
                                     </div>
-                                    <span id="credit-score-badge" class="text-[10px] font-extrabold text-emerald-400 bg-emerald-500/20 px-2.5 py-1 rounded-full border border-emerald-500/30">Grade A+</span>
+                                    <span id="credit-score-badge" class="text-[10px] font-extrabold text-emerald-400 bg-emerald-500/20 px-2.5 py-1 rounded-full border border-emerald-500/30 flex-shrink-0">Grade A+</span>
                                 </div>
 
                                 <div class="space-y-3">
                                     <!-- Max Recommended Sanction Limit -->
                                     <div class="bg-white/10 p-3 rounded-2xl border border-white/10 backdrop-blur-md">
                                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-200">Max Sanction Limit (Est.)</div>
-                                        <div id="kpi-sanction-limit" class="text-xl font-black text-emerald-400 mt-0.5">₹0.00</div>
+                                        <div id="kpi-sanction-limit" class="text-lg sm:text-xl font-black text-emerald-400 mt-0.5 break-words">₹0.00</div>
                                     </div>
 
                                     <!-- Monthly Net Cash Retention -->
-                                    <div class="bg-white/10 p-3 rounded-2xl border border-white/10 backdrop-blur-md flex items-center justify-between">
-                                        <div>
+                                    <div class="bg-white/10 p-3 rounded-2xl border border-white/10 backdrop-blur-md flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
                                             <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-200">Net Surplus Cash Flow</div>
-                                            <div id="kpi-net-surplus" class="text-sm font-black text-white mt-0.5">+₹0.00</div>
+                                            <div id="kpi-net-surplus" class="text-sm font-black text-white mt-0.5 break-words">+₹0.00</div>
                                         </div>
-                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Positive</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex-shrink-0">Positive</span>
                                     </div>
                                 </div>
 
                                 <div class="flex items-center justify-between text-xs pt-1 border-t border-white/10">
                                     <span class="text-indigo-200 font-semibold text-[11px]">DTI Capacity: Safe (< 35%)</span>
-                                    <button onclick="switchSubtab('credit')" class="text-xs font-extrabold text-emerald-400 hover:text-white flex items-center gap-1 transition-colors">
+                                    <button onclick="switchSubtab('credit')" class="text-xs font-extrabold text-emerald-400 hover:text-white flex items-center gap-1 transition-colors flex-shrink-0">
                                         Full Audit <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                     </button>
                                 </div>
@@ -597,47 +613,47 @@
                         </div>
 
                         <!-- BENTO ROW 3: Total Volumes & History (Matching Reference: Total Income $45,500,321 +10%, Total Outcome $8,340.75 -2%, Transaction History) -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-6">
                             
                             <!-- Bento Card 7: Total Inflows (Matching Reference: Total Income +10%) -->
-                            <div class="bento-card flex items-center justify-between">
-                                <div>
+                            <div class="bento-card flex items-center justify-between gap-3">
+                                <div class="min-w-0">
                                     <div class="flex items-center gap-2 text-xs font-bold text-slate-400 mb-1">
                                         <i class="fa-solid fa-arrow-down text-emerald-500"></i>
                                         <span>Total Inflow Volume</span>
                                     </div>
-                                    <div id="kpi-total-credits" class="text-2xl font-black text-slate-900">₹0.00</div>
+                                    <div id="kpi-total-credits" class="text-xl sm:text-2xl font-black text-slate-900 break-words">₹0.00</div>
                                 </div>
-                                <span class="black-pill-badge">+10%</span>
+                                <span class="black-pill-badge flex-shrink-0">+10%</span>
                             </div>
 
                             <!-- Bento Card 8: Total Outflows (Matching Reference: Total Outcome -2%) -->
-                            <div class="bento-card flex items-center justify-between">
-                                <div>
+                            <div class="bento-card flex items-center justify-between gap-3">
+                                <div class="min-w-0">
                                     <div class="flex items-center gap-2 text-xs font-bold text-slate-400 mb-1">
                                         <i class="fa-solid fa-arrow-up text-rose-500"></i>
                                         <span>Total Outflow Volume</span>
                                     </div>
-                                    <div id="kpi-total-debits" class="text-2xl font-black text-slate-900">₹0.00</div>
+                                    <div id="kpi-total-debits" class="text-xl sm:text-2xl font-black text-slate-900 break-words">₹0.00</div>
                                 </div>
-                                <span class="black-pill-badge">-2%</span>
+                                <span class="black-pill-badge flex-shrink-0">-2%</span>
                             </div>
 
                             <!-- Bento Card 9: Recent Transaction History (Matching Reference: Transaction History List) -->
                             <div class="bento-card flex flex-col justify-between space-y-3">
                                 <h4 class="font-extrabold text-slate-900 text-sm">Transaction History</h4>
                                 <div id="recent-transactions-bento-list" class="space-y-2 text-xs font-semibold text-slate-600">
-                                    <div class="p-2 rounded-xl bg-slate-50 flex items-center justify-between">
-                                        <span>Wire transfer to bank</span>
-                                        <span class="text-slate-400 font-bold">Processed</span>
+                                    <div class="p-2 rounded-xl bg-slate-50 flex items-center justify-between gap-2">
+                                        <span class="truncate">Wire transfer to bank</span>
+                                        <span class="text-slate-400 font-bold flex-shrink-0">Processed</span>
                                     </div>
-                                    <div class="p-2 rounded-xl bg-slate-50 flex items-center justify-between">
-                                        <span>Received payment</span>
-                                        <span class="text-emerald-600 font-bold">+Credit</span>
+                                    <div class="p-2 rounded-xl bg-slate-50 flex items-center justify-between gap-2">
+                                        <span class="truncate">Received payment</span>
+                                        <span class="text-emerald-600 font-bold flex-shrink-0">+Credit</span>
                                     </div>
-                                    <div class="p-2 rounded-xl bg-slate-50 flex items-center justify-between">
-                                        <span>Paid subscription bill</span>
-                                        <span class="text-rose-500 font-bold">-Debit</span>
+                                    <div class="p-2 rounded-xl bg-slate-50 flex items-center justify-between gap-2">
+                                        <span class="truncate">Paid subscription bill</span>
+                                        <span class="text-rose-500 font-bold flex-shrink-0">-Debit</span>
                                     </div>
                                 </div>
                             </div>
@@ -646,18 +662,18 @@
                     </div>
 
                     <!-- SUBTAB: TRANSACTIONS LEDGER -->
-                    <div id="subtab-ledger" class="subtab-content hidden space-y-6">
+                    <div id="subtab-ledger" class="subtab-content hidden space-y-4 sm:space-y-6">
                         <div class="bento-card">
-                            <div class="flex items-center justify-between mb-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                                 <div>
                                     <h3 class="font-extrabold text-slate-900 text-base">Extracted Transaction Ledger</h3>
                                     <p class="text-xs text-slate-400">Complete normalized transaction rows from bank statement</p>
                                 </div>
-                                <button onclick="exportExcel()" class="px-4 py-2 rounded-full bg-purple-50 text-purple-600 font-bold text-xs hover:bg-purple-100 transition-all">
+                                <button onclick="exportExcel()" class="self-start sm:self-auto px-4 py-2 rounded-full bg-purple-50 text-purple-600 font-bold text-xs hover:bg-purple-100 transition-all flex-shrink-0">
                                     Export Excel
                                 </button>
                             </div>
-                            <div class="overflow-x-auto max-h-96">
+                            <div class="overflow-x-auto max-h-[60vh] sm:max-h-96 -mx-1 px-1">
                                 <table class="aesthetic-table">
                                     <thead>
                                         <tr>
@@ -679,74 +695,74 @@
                     </div>
 
                     <!-- SUBTAB: ABB ANALYSIS -->
-                    <div id="subtab-abb" class="subtab-content hidden space-y-6">
+                    <div id="subtab-abb" class="subtab-content hidden space-y-4 sm:space-y-6">
                         <div class="bento-card">
                             <h3 class="font-extrabold text-slate-900 text-base mb-4">Monthly Average Daily Balance (ABB) Chart</h3>
-                            <div class="h-72 w-full">
+                            <div class="h-64 sm:h-72 w-full">
                                 <canvas id="abbChart"></canvas>
                             </div>
                         </div>
                     </div>
 
                     <!-- SUBTAB: CREDIT RISK ASSESSMENT -->
-                    <div id="subtab-credit" class="subtab-content hidden space-y-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div id="subtab-credit" class="subtab-content hidden space-y-4 sm:space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                             <div class="bento-card">
                                 <h3 class="font-extrabold text-slate-900 text-base mb-3">Credit Risk Rating</h3>
-                                <div id="credit-score-badge" class="text-2xl font-black text-emerald-600 mb-2">LOW RISK (92/100)</div>
+                                <div id="credit-score-badge" class="text-xl sm:text-2xl font-black text-emerald-600 mb-2">LOW RISK (92/100)</div>
                                 <p id="credit-risk-desc" class="text-xs text-slate-500 leading-relaxed">Account maintains healthy minimum balances with zero cheque bounces detected.</p>
                             </div>
                             <div class="bento-card">
                                 <h3 class="font-extrabold text-slate-900 text-base mb-3">Recommended Loan Eligibility</h3>
-                                <div id="loan-eligibility-val" class="text-3xl font-black text-slate-900 mb-2">₹0.00</div>
+                                <div id="loan-eligibility-val" class="text-2xl sm:text-3xl font-black text-slate-900 mb-2 break-words">₹0.00</div>
                                 <p class="text-xs text-slate-500">Based on 6-month average daily balance multiplier.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- SUBTAB: MULTI-ACCOUNT COMPARISON & SUPERIORITY RANKING -->
-                    <div id="subtab-comparison" class="subtab-content hidden space-y-6">
+                    <div id="subtab-comparison" class="subtab-content hidden space-y-4 sm:space-y-6">
                         <!-- Superiority Winner Banner -->
-                        <div id="superiority-podium-card" class="bento-card bento-card-lilac border-2 border-purple-300 rounded-3xl p-6 relative overflow-hidden">
+                        <div id="superiority-podium-card" class="bento-card bento-card-lilac border-2 border-purple-300 rounded-3xl p-4 sm:p-6 relative overflow-hidden">
                             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-14 h-14 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-purple-500/30 flex-shrink-0">
+                                <div class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+                                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-xl sm:text-2xl shadow-lg shadow-purple-500/30 flex-shrink-0">
                                         <i class="fa-solid fa-trophy"></i>
                                     </div>
-                                    <div>
-                                        <div class="flex items-center gap-2">
+                                    <div class="min-w-0">
+                                        <div class="flex items-center flex-wrap gap-2">
                                             <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700 bg-white px-3 py-0.5 rounded-full shadow-sm">#1 Superior Account</span>
-                                            <span id="winner-bank-badge" class="text-xs font-bold text-slate-500">Auto-Evaluated</span>
+                                            <span id="winner-bank-badge" class="text-xs font-bold text-slate-500 truncate max-w-[200px]">Auto-Evaluated</span>
                                         </div>
-                                        <h3 id="winner-account-name" class="text-xl font-black text-slate-900 mt-1">Primary Superior Performer</h3>
+                                        <h3 id="winner-account-name" class="text-lg sm:text-xl font-black text-slate-900 mt-1 break-words">Primary Superior Performer</h3>
                                         <p id="winner-rationale-text" class="text-xs text-purple-900 mt-0.5">Highest average daily balance and strongest liquidity stability across analyzed accounts.</p>
                                     </div>
                                 </div>
-                                <div class="text-right bg-white p-4 rounded-2xl border border-purple-200/80 shadow-sm flex-shrink-0">
+                                <div class="w-full md:w-auto text-left md:text-right bg-white p-3.5 sm:p-4 rounded-2xl border border-purple-200/80 shadow-sm flex-shrink-0 flex md:block items-center justify-between">
                                     <div class="text-[11px] font-bold text-purple-600 uppercase">Health Score</div>
-                                    <div id="winner-score-val" class="text-2xl font-black text-slate-900">98 / 100</div>
+                                    <div id="winner-score-val" class="text-xl sm:text-2xl font-black text-slate-900">98 / 100</div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Side-by-Side Accounts Comparison Grid -->
                         <div class="space-y-4">
-                            <div class="flex items-center justify-between">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="font-extrabold text-slate-800 text-base">Comparative Account Breakdown</h3>
                                 <span id="comparison-count-badge" class="text-xs font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full">Statements Evaluated</span>
                             </div>
-                            <div id="comparison-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div id="comparison-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                                 <!-- Dynamic comparison cards rendered by app.js -->
                             </div>
                         </div>
 
                         <!-- Comparative Visual Chart -->
                         <div class="bento-card">
-                            <div class="flex items-center justify-between mb-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
                                 <h3 class="font-extrabold text-slate-900 text-base">Comparative ABB & Inflow Performance Chart</h3>
                                 <span class="text-xs font-bold text-slate-400">Side-by-Side Liquidity</span>
                             </div>
-                            <div class="h-80 w-full">
+                            <div class="h-64 sm:h-80 w-full">
                                 <canvas id="comparisonChart"></canvas>
                             </div>
                         </div>

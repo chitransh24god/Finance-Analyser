@@ -24,18 +24,22 @@
     --shadow-active-pill: 0 10px 24px -4px rgba(99, 102, 241, 0.4);
 }
 
+html {
+    overflow-x: hidden;
+}
+
 body {
     background-color: var(--bg-main);
     color: var(--text-dark);
     font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
     overflow: hidden;
     position: relative;
-    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* Ambient Background Blobs with Smooth Floating Animations */
 .ambient-blob-1 {
-    position: absolute;
+    position: fixed;
     top: -15%;
     left: -10%;
     width: 60vw;
@@ -46,7 +50,7 @@ body {
 }
 
 .ambient-blob-2 {
-    position: absolute;
+    position: fixed;
     bottom: -20%;
     right: -10%;
     width: 65vw;
@@ -66,6 +70,7 @@ body {
 .app-frame-container {
     width: calc(100vw - 36px);
     height: calc(100vh - 36px);
+    height: calc(100dvh - 36px);
     margin: 18px auto;
     background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(40px);
@@ -291,4 +296,132 @@ body {
 
 .aesthetic-table tr:hover td {
     background: rgba(243, 240, 249, 0.8);
+}
+
+/* Comparison / Aesthetic Card */
+.aesthetic-card {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 26px;
+    padding: 20px;
+    border: 1.5px solid var(--glass-border);
+    box-shadow: var(--shadow-bento);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Utility: Hide scrollbars for horizontal pill strip */
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* ========================================== */
+/* TABLET & MOBILE RESPONSIVE OVERRIDES       */
+/* ========================================== */
+@media (max-width: 1023px) {
+    .app-frame-container {
+        width: calc(100vw - 16px);
+        height: calc(100vh - 16px);
+        height: calc(100dvh - 16px);
+        margin: 8px auto;
+        border-radius: 24px;
+    }
+
+    /* Slide-over off-canvas drawer on tablet/mobile */
+    .sidebar-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 60;
+        width: 280px !important;
+        max-width: 85vw;
+        padding: 20px 16px !important;
+        border-radius: 0 28px 28px 0;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 25px 60px -10px rgba(15, 23, 42, 0.25);
+        transform: translateX(-105%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+    }
+
+    .sidebar-container.mobile-open {
+        transform: translateX(0);
+    }
+
+    /* Always show full text inside mobile drawer even if desktop was collapsed */
+    .sidebar-container.collapsed .sidebar-text-hide,
+    .sidebar-container.collapsed .search-pill-container,
+    .sidebar-container.collapsed #sidebar-volume-widget,
+    .sidebar-container.collapsed .sidebar-tab-btn i.fa-chevron-right {
+        display: block !important;
+    }
+
+    .sidebar-container.collapsed .sidebar-tab-btn {
+        justify-content: space-between;
+        padding: 12px 14px;
+    }
+
+    .sidebar-container.collapsed .sidebar-tab-btn div {
+        gap: 0.75rem;
+    }
+
+    .nav-floating-bar {
+        padding: 5px;
+        gap: 4px;
+        flex-wrap: nowrap;
+        width: max-content;
+    }
+
+    .nav-pill-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 639px) {
+    .app-frame-container {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+        border: none;
+    }
+
+    .bento-card {
+        padding: 16px;
+        border-radius: 22px;
+    }
+
+    .bento-card:hover {
+        transform: none;
+    }
+
+    .aesthetic-card {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .header-widget-pill {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    .aesthetic-table {
+        min-width: 560px;
+    }
+
+    .aesthetic-table th,
+    .aesthetic-table td {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
 }
