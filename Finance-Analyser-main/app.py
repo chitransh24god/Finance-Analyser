@@ -178,35 +178,6 @@ def fmt_currency(val):
 # ===================================================
 # LOGIN PAGE
 # ===================================================
-def show_login_page():
-    st.markdown("<div style='height: 100px;'></div>", unsafe_allow_html=True)
-    
-    col1, col2, col3 = st.columns([1, 1.8, 1])
-    
-    with col2:
-        st.markdown(
-            """
-            <div style='background-color: #F8F9FC; padding: 40px; border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0 4px 6px rgba(0,0,0,0.02);'>
-                <h2 style='text-align: center; color: #2563EB; margin-bottom: 10px; font-weight: 800;'>MyBankLoan AI</h2>
-                <p style='text-align: center; color: #6B7280; font-size: 14px; margin-bottom: 30px;'>Professional Loan Analyzer - Version V3.0</p>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-        
-        # Streamlit input box inside card spacing
-        with st.form("login_form"):
-            password_input = st.text_input("Application Password", type="password", placeholder="Enter authorization key")
-            submitted = st.form_submit_button("Authenticate & Enter")
-            
-            if submitted:
-                if password_input == "Mybankloan.ai@2023":
-                    st.session_state["logged_in"] = True
-                    log_info("Successful user authentication.")
-                    st.rerun()
-                else:
-                    st.error("Access Denied: Incorrect Password.")
-                    log_error("Failed login attempt.")
 
 # ===================================================
 # PDF PARSING & PROCESSING PIPELINE
