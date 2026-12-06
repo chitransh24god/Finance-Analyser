@@ -22,16 +22,14 @@ st.set_page_config(
 )
 
 # Initialize Session States
-if "logged_in" not in st.session_state:
-    st.session_state["logged_in"] = False
+
 if "active_page" not in st.session_state:
     st.session_state["active_page"] = "Dashboard"
 if "parsed_data" not in st.session_state:
     st.session_state["parsed_data"] = None
 if "pdf_password" not in st.session_state:
     st.session_state["pdf_password"] = ""
-if "password_required" not in st.session_state:
-    st.session_state["password_required"] = False
+
 if "uploaded_file_bytes" not in st.session_state:
     st.session_state["uploaded_file_bytes"] = None
 if "uploaded_file_name" not in st.session_state:
