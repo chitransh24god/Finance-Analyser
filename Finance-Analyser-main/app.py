@@ -22,8 +22,6 @@ st.set_page_config(
 )
 
 # Initialize Session States
-if "logged_in" not in st.session_state:
-    st.session_state["logged_in"] = False
 if "active_page" not in st.session_state:
     st.session_state["active_page"] = "Dashboard"
 if "parsed_data" not in st.session_state:
